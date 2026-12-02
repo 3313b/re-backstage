@@ -13,7 +13,7 @@ const GeoLayout ttc_geo[] = {
         GEO_OPEN_NODE(),
             GEO_CAMERA_FRUSTUM_WITH_FUNC(45, 100, 12800, geo_camera_fov),
             GEO_OPEN_NODE(),
-                GEO_CAMERA(1, 0, 2000, 6000, 0, 0, 0, geo_camera_main),
+                GEO_CAMERA(2, 0, 2000, 6000, 0, 0, 0, geo_camera_main),
                 GEO_OPEN_NODE(),
                     GEO_ASM(MOVTEX_TREADMILL_BIG, geo_movtex_update_horizontal),
                     GEO_ASM(MOVTEX_TREADMILL_SMALL, geo_movtex_update_horizontal),

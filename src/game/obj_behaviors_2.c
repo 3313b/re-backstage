@@ -22,6 +22,7 @@
 #include "levels/lll/header.h"
 #include "levels/bob/header.h"
 #include "levels/ttc/header.h"
+#include "levels/bitdw/header.h"
 #include "mario.h"
 #include "mario_actions_cutscene.h"
 #include "memory.h"
@@ -147,9 +148,7 @@ static s16 random_mod_offset(s16 base, s16 step, s16 mod) {
 
 static void obj_die_if_health_non_positive(void) {
     if (o->oHealth <= 0) {
-        if (o->oDeathSound == 0) {
-            cur_obj_play_sound_2(SOUND_OBJ_DEFAULT_DEATH);
-        } else if (o->oDeathSound > 0) {
+        if (o->oDeathSound > 0) {
             cur_obj_play_sound_2(o->oDeathSound);
         }
 
@@ -503,6 +502,7 @@ static s32 obj_face_pitch_approach(s16 targetPitch, s16 deltaPitch) {
 #include "behaviors/goomba.inc.c"
 #include "behaviors/chain_chomp.inc.c" // TODO: chain_chomp_sub_act_lunge documentation
 #include "behaviors/seesaw_platform.inc.c"
+#include "behaviors/ferris_wheel.inc.c"
 #include "behaviors/ttc_rotating_solid.inc.c"
 #include "behaviors/ttc_pendulum.inc.c"
 #include "behaviors/ttc_treadmill.inc.c"

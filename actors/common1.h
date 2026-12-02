@@ -76,6 +76,9 @@ extern Hierarchy RCP_HmsDotstar[];
 // tree
 extern Hierarchy RCP_HmsMainTree[];
 
+// warp_pipe
+extern const Gfx RCP_dokan[];
+
 // warp_collision
 extern const Collision door_seg3_collision_0301CE78[];
 extern const Collision lll_hexagonal_mesh_seg3_collision_0301CECC[];

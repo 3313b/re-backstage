@@ -20,7 +20,7 @@
 #define BORDER_HEIGHT 2
 
 // Default is power build, uncomment to build pow
-#define POWBUILD
+// #define POWBUILD
 
 // Debug Build
 #define DEBUG

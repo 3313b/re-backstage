@@ -46,6 +46,8 @@ void bhv_yellow_coin_init(void);
 void bhv_yellow_coin_loop(void);
 void bhv_spawned_coin_init(void);
 void bhv_spawned_coin_loop(void);
+// TODO: find behavior path filename
+void bhv_squarish_path_moving_loop(void);
 // pathdoor.p
 void bhv_door_init(void);
 void bhv_door_loop(void);
@@ -137,6 +139,8 @@ void bhv_chain_chomp_update(void);
 void bhv_chain_chomp_chain_part_update(void);
 void bhv_seesaw_platform_init(void);
 void bhv_seesaw_platform_update(void);
+void bhv_ferris_wheel_axle_init(void);
+void bhv_ferris_wheel_platform_update(void);
 void bhv_platform_normals_init(void);
 void bhv_tilting_inverted_pyramid_loop(void);
 void bhv_ttc_rotating_solid_init(void);

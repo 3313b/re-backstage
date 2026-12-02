@@ -191,8 +191,9 @@ const LevelScript script_func_global_9[] = {
 };
 
 const LevelScript script_func_global_10[] = {
-    LOAD_MODEL_FROM_GEO(MODEL_BOO,                     boo_geo),
-    LOAD_MODEL_FROM_GEO(MODEL_SMALL_KEY,               small_key_geo),
+    LOAD_MODEL_FROM_GEO(MODEL_BOO,                        boo_geo),
+    LOAD_MODEL_FROM_GEO(MODEL_SMALL_KEY,                  small_key_geo),
+    LOAD_MODEL_FROM_GEO(MODEL_BBH_TILTING_FLOOR_PLATFORM, RCP_HmsAna),
     RETURN(),
 };
 

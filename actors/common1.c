@@ -18,6 +18,9 @@ UNUSED static const u64 binid_2 = 2;
 #include "coin/coin.sou"
 UNUSED static const u64 binid_3 = 3;
 
+#include "dokan/dokan.sou"
+UNUSED static const u64 binid_4 = 4;
+
 #include "door/door.sou"
 UNUSED static const u64 binid_5 = 5;
 

@@ -19,4 +19,7 @@ extern const Gfx small_key_seg5_dl_05006A28[];
 extern const Gfx small_key_seg5_dl_05006A48[];
 extern const Gfx small_key_seg5_dl_05006A68[];
 
+// ana
+extern Hierarchy RCP_HmsAna[];
+
 #endif

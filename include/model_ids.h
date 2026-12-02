@@ -59,7 +59,6 @@
 // Level model IDs
 
 // bbh
-#define MODEL_BBH_TILTING_FLOOR_PLATFORM       0x35        // RCP_HmsAna
 #define MODEL_BBH_TUMBLING_PLATFORM            0x36        // tumbling_platform_far_geo
 #define MODEL_BBH_TUMBLING_PLATFORM_PART       0x37        // tumbling_platform_near_geo
 #define MODEL_BBH_MOVING_BOOKSHELF             0x38        // haunted_bookshelf_geo
@@ -164,16 +163,16 @@
 // castle grounds
 
 // bitdw
-#define MODEL_BITDW_SQUARE_PLATFORM               0x36        // geo_bitdw_000558
-#define MODEL_BITDW_SEESAW_PLATFORM               0x37        // geo_bitdw_000540
-#define MODEL_BITDW_SLIDING_PLATFORM              0x38        // geo_bitdw_000528
-#define MODEL_BITDW_FERRIS_WHEEL_AXLE             0x39        // geo_bitdw_000570
-#define MODEL_BITDW_BLUE_PLATFORM                 0x3A        // geo_bitdw_000588
-#define MODEL_BITDW_STAIRCASE_FRAME4              0x3B        // geo_bitdw_0005A0
-#define MODEL_BITDW_STAIRCASE_FRAME3              0x3C        // geo_bitdw_0005B8
-#define MODEL_BITDW_STAIRCASE_FRAME2              0x3D        // geo_bitdw_0005D0
-#define MODEL_BITDW_STAIRCASE_FRAME1              0x3E        // geo_bitdw_0005E8
-#define MODEL_BITDW_STAIRCASE                     0x3F        // geo_bitdw_000600
+#define MODEL_BITDW_SQUARE_PLATFORM               0x36        // square_platform_geo
+#//define MODEL_BITDW_SEESAW_PLATFORM               0x37        // geo_bitdw_000540
+//#define MODEL_BITDW_SLIDING_PLATFORM              0x38        // geo_bitdw_000528
+#define MODEL_BITDW_FERRIS_WHEEL_AXLE             0x39        // ferris_wheel_axle_geo
+#define MODEL_BITDW_BLUE_PLATFORM                 0x3A        // ferris_wheel_platform_geo
+//#define MODEL_BITDW_STAIRCASE_FRAME4              0x3B        // geo_bitdw_0005A0
+//#define MODEL_BITDW_STAIRCASE_FRAME3              0x3C        // geo_bitdw_0005B8
+//#define MODEL_BITDW_STAIRCASE_FRAME2              0x3D        // geo_bitdw_0005D0
+//#define MODEL_BITDW_STAIRCASE_FRAME1              0x3E        // geo_bitdw_0005E8
+//#define MODEL_BITDW_STAIRCASE                     0x3F        // geo_bitdw_000600
 
 // vcutm
 #define MODEL_VCUTM_SEESAW_PLATFORM               0x36        // vcutm_geo_0001F0
@@ -350,6 +349,8 @@
 // group 9
 #define MODEL_BOO                         0x54        // boo_geo
 #define MODEL_SMALL_KEY                   0x55        // small_key_geo
+// tilting platform was likely a general actor due to its location in the leak
+#define MODEL_BBH_TILTING_FLOOR_PLATFORM  0x56        // RCP_HmsAna
 //#define MODEL_HAUNTED_CHAIR               0x56        // haunted_chair_geo
 //#define MODEL_MAD_PIANO                   0x57        // mad_piano_geo
 //#define MODEL_BOOKEND_PART                0x58        // bookend_part_geo
@@ -547,7 +548,7 @@
 #define MODEL_LLL_ROTATING_HEXAGONAL_PLATFORM     MODEL_LEVEL_GEOMETRY_09   // lll_geo_000A78
 #define MODEL_WF_GIANT_POLE                       MODEL_LEVEL_GEOMETRY_0D   // wf_geo_000AE0
 //#define MODEL_WF_ROTATING_PLATFORM                MODEL_LEVEL_GEOMETRY_10   // wf_geo_0009B8
-//#define MODEL_BITDW_WARP_PIPE                     MODEL_LEVEL_GEOMETRY_12   // warp_pipe_geo
+#define MODEL_BITDW_WARP_PIPE                     MODEL_LEVEL_GEOMETRY_12   // RCP_dokan
 //#define MODEL_THI_WARP_PIPE                       MODEL_LEVEL_GEOMETRY_16   // warp_pipe_geo
 //#define MODEL_VCUTM_WARP_PIPE                     MODEL_LEVEL_GEOMETRY_16   // warp_pipe_geo
 //#define MODEL_CASTLE_GROUNDS_WARP_PIPE            MODEL_LEVEL_GEOMETRY_16   // warp_pipe_geo

@@ -427,7 +427,7 @@ s32 update_spiral_stairs_camera(struct Camera *c, Vec3f, Vec3f);
 typedef s32 (*CameraTransition)(struct Camera *c, Vec3f, Vec3f);
 CameraTransition sModeTransitions[] = { NULL,
                                         update_radial_camera,
-                                        NULL,
+                                        update_outward_radial_camera,
                                         update_behind_mario_camera,
                                         update_mario_camera,
                                         unused_update_mode_5_camera,
@@ -1045,6 +1045,48 @@ void mode_8_directions_camera(struct Camera *c) {
     c->pos[0] = pos[0];
     c->pos[2] = pos[2];
     sAreaYawChange = sAreaYaw - oldAreaYaw;
+    set_camera_height(c, pos[1]);
+}
+
+/**
+ * Updates the camera in outward radial mode.
+ * sModeOffsetYaw is calculated in radial_camera_move, which calls offset_yaw_outward_radial
+ */
+s32 update_outward_radial_camera(struct Camera *c, Vec3f focus, Vec3f pos) {
+    f32 xDistFocToMario = sMarioCamState->pos[0] - c->areaCenX;
+    f32 zDistFocToMario = sMarioCamState->pos[2] - c->areaCenZ;
+    s16 camYaw = atan2s(zDistFocToMario, xDistFocToMario) + sModeOffsetYaw + DEGREES(180);
+    s16 pitch = look_down_slopes(camYaw);
+    f32 baseDist = 1000.f;
+    // A base offset of 80.f is ~= Mario's eye height
+    f32 yOff = 80.f;
+    f32 posY;
+    f32 focusY;
+
+    sAreaYaw = camYaw - sModeOffsetYaw - DEGREES(180);
+    calc_y_to_curr_floor(&posY, 1.f, 200.f, &focusY, 0.9f, 200.f);
+    focus_on_mario(focus, pos, posY + yOff, focusY + yOff, sLakituDist + baseDist, pitch, camYaw);
+
+    return camYaw;
+}
+
+/**
+ * Input and updates for the outward radial mode.
+ */
+void mode_outward_radial_camera(struct Camera *c) {
+    Vec3f pos;
+    s16 oldAreaYaw = sAreaYaw;
+
+    radial_camera_input_default(c);
+    radial_camera_move(c);
+    lakitu_zoom(400.f, 0x900);
+    c->nextYaw = update_outward_radial_camera(c, c->focus, pos);
+    c->pos[0] = pos[0];
+    c->pos[2] = pos[2];
+    sAreaYawChange = sAreaYaw - oldAreaYaw;
+    if (sMarioCamState->action == ACT_RIDING_HOOT) {
+        pos[1] += 500.f;
+    }
     set_camera_height(c, pos[1]);
 }
 
@@ -2595,9 +2637,14 @@ void update_camera(struct Camera *c) {
                 mode_lakitu_camera(c);
                 break;
 
+            case CAMERA_MODE_OUTWARD_RADIAL:
+                mode_outward_radial_camera(c);
+                break;
+
             case CAMERA_MODE_FREE_ROAM:
                 mode_lakitu_camera(c);
                 break;
+
             case CAMERA_MODE_BOSS_FIGHT:
                 mode_boss_fight_camera(c);
                 break;
@@ -4691,6 +4738,10 @@ BAD_RETURN(s32) cam_castle_close_mode(struct Camera *c) {
     set_camera_mode_close_cam(&c->mode);
 }
 
+BAD_RETURN(s32) cam_bbh_room_1(struct Camera *c) {
+    set_camera_mode_fixed(c, 956, 440, 1994);
+}
+
 /**
  * Apply any modes that are triggered by special floor surface types
  */
@@ -4785,6 +4836,29 @@ struct CameraTrigger sCamCastle[] = {
     { 1, cam_castle_enter_lobby, 1585, 350, -2320, 140, 150, 140, -0x4000 },
     // Lobby main entrance
     { 1, cam_castle_enter_lobby, 0, 145, -1488, 300, 150, 300, 0 },
+    NULL_TRIGGER
+};
+
+/**
+ * The BBH triggers are the most complex, they cause the camera to enter fixed mode for each room,
+ * transition between rooms, and enter free roam when outside.
+ *
+ * The triggers are also responsible for warping the camera below platforms.
+ */
+struct CameraTrigger sCamBBH[] = {
+    { 1, cam_bbh_room_1, 1827, 819, 1818, 140, 150, 140, 0 },
+    { 1, cam_bbh_room_1, 222, 0, 1458, 140, 150, 140, 0 },
+    { 1, cam_bbh_room_1, 222, 0, 639, 140, 150, 140, 0 },
+    { 1, cam_bbh_room_1, 435, 0, 222, 140, 150, 140, 0 },
+    { 1, cam_bbh_room_1, 1613, 0, 222, 140, 150, 140, 0 },
+    { 1, cam_bbh_room_1, 1827, 0, 1459, 140, 150, 140, 0 },
+    { 1, cam_bbh_room_1, -495, 819, 1407, 140, 150, 140, 0 },
+    { 1, cam_bbh_room_1, -495, 819, 640, 250, 200, 200, 0 },
+    { 1, cam_bbh_room_1, 179, 819, 222, 140, 150, 140, 0 },
+    { 1, cam_bbh_room_1, 1613, 819, 222, 140, 150, 140, 0 },
+    { 1, cam_bbh_room_1, 1827, 819, 486, 140, 150, 140, 0 },
+    { 1, cam_bbh_room_1, 1827, 819, 1818, 140, 150, 140, 0 },
+    { 1, cam_bbh_room_1, 717, 0, 1843, 140, 150, 140, 0 },
     NULL_TRIGGER
 };
 

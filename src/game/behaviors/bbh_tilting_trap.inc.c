@@ -5,9 +5,62 @@
  * that drops the player into the merry-go-round area.
  */
 
+ // Feel free to edit the Behavior, as it was only made to accomodate for the lack of collision on ana.sou.
+
+s32 mario_is_within_square_area(s16 minX, s16 maxX, s16 minY, s16 maxY, s16 minZ, s16 maxZ) {
+    if (gMarioObject->oPosX < o->oPosX + minX || o->oPosX + maxX < gMarioObject->oPosX) {
+        return FALSE;
+    }
+
+    if (gMarioObject->oPosY < o->oPosY + minY || o->oPosY + maxY < gMarioObject->oPosY) {
+        return FALSE;
+    }
+
+    if (gMarioObject->oPosZ < o->oPosZ + minZ || o->oPosZ + maxZ < gMarioObject->oPosZ) {
+        return FALSE;
+    }
+
+    return TRUE;
+}
+
 /**
  * Update function for bhvBBHTiltingTrapPlatform.
  */
+void bhv_bbh_tilting_trap_platform_loop(void) {
+    switch (o->oAction)
+    {
+    case 0: // Wait for intersection with Mario.
+
+        if (o->oTrapDoorSpin == 1) {
+            o->oFaceAngleRoll -= 0xF00 - (o->oTimer * 48);
+
+            if (min(o->oFaceAngleRoll % 0xFFFF, 0) == 0) {
+                o->oTrapDoorSpin = 0;
+                o->oFaceAngleRoll = 0;
+            }
+        } else {
+            o->oFaceAngleRoll = 0;
+
+            if (mario_is_within_square_area(-195, 195, -101, 0, -195, 195)) {
+                o->oAction = 1;
+            } 
+        }
+        break;
+    
+    case 1: // Spin around until stopping
+        o->oFaceAngleRoll += 0xF00 - (o->oTimer * 48);
+
+        if (min(o->oFaceAngleRoll % 0xFFFF, 0) == 0) {
+            o->oTrapDoorSpin = 1;
+            o->oAction = 0;
+        }
+        break;
+    }
+
+    o->oFaceAngleRoll = min(o->oFaceAngleRoll % 0xFFFF, 0);
+}
+
+/*
 void bhv_bbh_tilting_trap_platform_loop(void) {
     UNUSED u8 filler[4];
 
@@ -62,3 +115,4 @@ void bhv_bbh_tilting_trap_platform_loop(void) {
     // Update angle
     o->oFaceAnglePitch += o->oAngleVelPitch;
 }
+*/

@@ -10,3 +10,4 @@
 
 #include "boo/geo.inc.c"
 #include "small_key/geo.inc.c"
+#include "ana/ana.sou"

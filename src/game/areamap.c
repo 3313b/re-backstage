@@ -18,6 +18,7 @@
 #include "levels/ddd/header.h"
 #include "levels/thi/header.h"
 #include "levels/bob/header.h"
+#include "levels/bitdw/header.h"
 
 // Areamap status
 #define STATUS_HIDDEN 0
@@ -29,7 +30,7 @@
 struct AreaMapData *sAreaMapPtrs[] = {
     &castle_grounds_areamap, &courtyard_areamap,         &mountain_areamap,          &fire_bubble_areamap,
     &snow_slider_areamap,    &water_land_area_1_areamap, &water_land_area_2_areamap, &big_world_areamap, 
-    &battle_field_areamap, NULL,
+    &battle_field_areamap, &bitdw_areamap, NULL,
 };
 
 // Initial positions and status (hidden)

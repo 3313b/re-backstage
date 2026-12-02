@@ -197,6 +197,9 @@
 
 // Removed 'oBigBooNumMinionBoosKilled' since it likely didn't exist at this point
 
+/* Tilting Trap */
+#define /*0x0F4*/ oTrapDoorSpin OBJECT_FIELD_S32(0x1B)
+
 /* Haunted Bookshelf */
 #define /*0x088*/ oHauntedBookshelfShouldOpen OBJECT_FIELD_S32(0x00)
 
