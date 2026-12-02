@@ -74,6 +74,7 @@ static s16 sBooHitRotations[] = { // rotdata
 #include "behaviors/flame_mario.inc.c" // pathfiresmoke.p
 #include "behaviors/tower_platform.inc.c" // pathgoalbar.p
 #include "behaviors/tree_particles.inc.c" // pathgrass.p
+#include "behaviors/square_platform_cycle.inc.c" // TODO: find behavior path name
 #include "behaviors/piranha_bubbles.inc.c" // pathhanapoo.p
 
 // not sure what this is doing here. not in a behavior file. (inside 'pathhitmario.p' in the iQue source)

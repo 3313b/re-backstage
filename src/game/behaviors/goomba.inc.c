@@ -21,16 +21,6 @@ static struct ObjectHitbox sGoombaHitbox = {
 };
 
 /**
- * Properties that vary based on goomba size.
- */
-struct GoombaProperties {
-    f32 scale;
-    u32 deathSound;
-    s16 drawDistance;
-    s8 damage;
-};
-
-/**
  * Attack handlers for goombas.
  */
 static u8 sGoombaAttackHandlers[][6] = {
@@ -89,7 +79,6 @@ void bhv_goomba_init(void) {
     o->oGoombaSize = 0;
 
     o->oGoombaScale = 1.5f;
-    o->oDeathSound = SOUND_OBJ_DYING_ENEMY1;
 
     obj_set_hitbox(o, &sGoombaHitbox);
 

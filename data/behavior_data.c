@@ -36,6 +36,7 @@
 #include "levels/bbh/header.h"
 #include "levels/bob/header.h"
 #include "levels/ttc/header.h"
+#include "levels/bitdw/header.h"
 
 #include "make_const_nonconst.h"
 #include "behavior_data.h"
@@ -664,6 +665,18 @@ const BehaviorScript bhvWarp[] = { // e_tripchimney2
     END_LOOP(),
 };
 
+const BehaviorScript bhvWarpPipe[] = {
+    BEGIN(OBJ_LIST_SURFACE),
+    OR_INT(oFlags, (OBJ_FLAG_SET_FACE_YAW_TO_MOVE_YAW | OBJ_FLAG_UPDATE_GFX_POS_AND_ANGLE)),
+    SET_INT(oInteractType, INTERACT_WARP),
+    SET_FLOAT(oDrawingDistance, 16000),
+    SET_INT(oIntangibleTimer, 0),
+    SET_HITBOX(/*Radius*/ 70, /*Height*/ 50),
+    BEGIN_LOOP(),
+        CALL_NATIVE(bhv_warp_loop),
+    END_LOOP(),
+};
+
 // e_star is the original 2D star object, it's one of Yajima's objects unlike the final 3D star (e_tripstar),
 // which was programmed by Iwamoto. The exact placement or file 'e_star' was contained is unknown, its only
 // location in the iQue source is in 'pathtest.p' alongside other scrapped objects like Blargg (e_unbaba). 
@@ -880,6 +893,26 @@ const BehaviorScript bhvSeesawPlatform[] = {
     CALL_NATIVE(bhv_seesaw_platform_init),
     BEGIN_LOOP(),
         CALL_NATIVE(bhv_seesaw_platform_update),
+        CALL_NATIVE(load_object_collision_model),
+    END_LOOP(),
+};
+
+const BehaviorScript bhvFerrisWheelAxle[] = {
+    BEGIN(OBJ_LIST_SURFACE),
+    OR_INT(oFlags, OBJ_FLAG_UPDATE_GFX_POS_AND_ANGLE),
+    ADD_INT(oMoveAngleYaw, 0x4000),
+    CALL_NATIVE(bhv_ferris_wheel_axle_init),
+    BEGIN_LOOP(),
+        ADD_INT(oFaceAngleRoll, 400),
+        CALL_NATIVE(load_object_collision_model),
+    END_LOOP(),
+};
+
+const BehaviorScript bhvFerrisWheelPlatform[] = {
+    BEGIN(OBJ_LIST_SURFACE),
+    OR_INT(oFlags, OBJ_FLAG_UPDATE_GFX_POS_AND_ANGLE),
+    BEGIN_LOOP(),
+        CALL_NATIVE(bhv_ferris_wheel_platform_update),
         CALL_NATIVE(load_object_collision_model),
     END_LOOP(),
 };
@@ -1162,6 +1195,16 @@ const BehaviorScript bhvTreeLeaf[] = {
     OR_INT(oFlags, (OBJ_FLAG_MOVE_XZ_USING_FVEL | OBJ_FLAG_UPDATE_GFX_POS_AND_ANGLE)),
     BEGIN_LOOP(),
         CALL_NATIVE(bhv_tree_snow_or_leaf_loop),
+    END_LOOP(),
+};
+
+const BehaviorScript bhvSquarishPathMoving[] = {
+    BEGIN(OBJ_LIST_SURFACE),
+    OR_INT(oFlags, OBJ_FLAG_UPDATE_GFX_POS_AND_ANGLE),
+    LOAD_COLLISION_DATA(bitdw_collision_square_platform),
+    SET_HOME(),
+    BEGIN_LOOP(),
+        CALL_NATIVE(bhv_squarish_path_moving_loop),
     END_LOOP(),
 };
 
@@ -1635,12 +1678,11 @@ const BehaviorScript bhvCoinInsideBoo[] = { // e_obake_coin
 const BehaviorScript bhvBBHTiltingTrapPlatform[] = {
     BEGIN(OBJ_LIST_SURFACE),
     OR_INT(oFlags, (OBJ_FLAG_COMPUTE_ANGLE_TO_MARIO | OBJ_FLAG_COMPUTE_DIST_TO_MARIO | OBJ_FLAG_UPDATE_GFX_POS_AND_ANGLE)),
-    // LOAD_COLLISION_DATA(bbh_seg7_collision_tilt_floor_platform),
     SET_HOME(),
-    SET_INT(oRoom, 2),
+    // BBH Import uses room 13 for the library instead of 2
+    SET_INT(oRoom, 13),
     BEGIN_LOOP(),
         CALL_NATIVE(bhv_bbh_tilting_trap_platform_loop),
-        CALL_NATIVE(load_object_collision_model),
     END_LOOP(),
 };
 

@@ -6,7 +6,6 @@
 /**
  * Collision models for the different seesaw platforms.
  */
-// Readd bitdw collision before bob collision later
 static Collision const *sSeesawPlatformCollisionModels[] = {
     bob_seesaw_collision,
 };
