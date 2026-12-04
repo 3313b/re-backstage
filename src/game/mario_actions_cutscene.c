@@ -159,11 +159,11 @@ void general_star_dance_handler(struct MarioState *m) {
                 play_course_clear();
                 break;
 
-            case 62:
+            case 64:
                 play_sound(SOUND_MARIO_YEAH, m->marioObj->header.gfx.cameraToObject);
                 break;
 
-            case 80:
+            case 120:
                 level_trigger_warp(m, WARP_OP_STAR_EXIT);
                 break;
         }
