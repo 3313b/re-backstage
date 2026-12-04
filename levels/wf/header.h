@@ -34,7 +34,6 @@ extern const GeoLayout mountain_geo[];
 
 // leveldata
 extern const Gfx mountain_1_dl_mesh[];
-extern const Gfx wf_seg7_dl_070052B8[];
 extern const Gfx mountain_5_dl_mesh[];
 extern const Gfx mountain_5_lod_dl_mesh[];
 extern const Gfx mountain_6_dl_mesh[];

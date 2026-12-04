@@ -1,3 +1,4 @@
+#ifdef POWBUILD
 static const Vtx mountain_15_dl_mesh_vtx_0[20] = {
 	{{ {-1023, -153, 767}, 0, {-500, 492}, {166, 0, 90, 255} }},
 	{{ {-1535, 102, 255}, 0, {-3592, -552}, {166, 0, 90, 255} }},
@@ -214,32 +215,6 @@ const Gfx mountain_15_dl_mesh[] = {
 	gsSPEndDisplayList(),
 };
 
-static const Vtx mountain_15_shadow_dl_mesh_vtx_0[4] = {
-	{{ {-818, 102, -460}, 0, {990, 0}, {255, 255, 255, 255} }},
-	{{ {-1228, 102, -460}, 0, {0, 0}, {255, 255, 255, 255} }},
-	{{ {-1228, 102, -50}, 0, {0, 990}, {255, 255, 255, 255} }},
-	{{ {-818, 102, -50}, 0, {990, 990}, {255, 255, 255, 255} }},
-};
-
-static const Gfx mountain_15_shadow_dl_mesh_tri_0[] = {
-	gsSPVertex(mountain_15_shadow_dl_mesh_vtx_0 + 0, 4, 0),
-	gsSP1Triangle(0, 1, 2, 0),
-	gsSP1Triangle(0, 2, 3, 0),
-	gsSPEndDisplayList(),
-};
-
-const Gfx mountain_15_shadow_dl_mesh[] = {
-	gsSPDisplayList(mat_mountain_ShadowMaterial),
-	gsSPDisplayList(mountain_15_shadow_dl_mesh_tri_0),
-	gsSPDisplayList(mat_revert_mountain_ShadowMaterial),
-	gsDPPipeSync(),
-	gsSPSetGeometryMode(G_LIGHTING),
-	gsSPClearGeometryMode(G_TEXTURE_GEN),
-    gsDPSetCombineMode(G_CC_SHADE, G_CC_SHADE),
-	gsSPTexture(65535, 65535, 0, 0, 0),
-	gsSPEndDisplayList(),
-};
-
 static const Vtx mountain_15_lod_dl_mesh_vtx_0[6] = {
 	{{ {1536, 102, -768}, 0, {-5092, 3071}, {0, 127, 0, 255} }},
 	{{ {1024, 102, 767}, 0, {-3050, -3043}, {0, 127, 0, 255} }},
@@ -299,6 +274,142 @@ const Gfx mountain_15_lod_dl_mesh[] = {
 	gsSPDisplayList(mountain_15_lod_dl_mesh_tri_0),
 	gsSPDisplayList(mat_mountain_SolidBlackMaterial),
 	gsSPDisplayList(mountain_15_lod_dl_mesh_tri_1),
+	gsDPPipeSync(),
+	gsSPSetGeometryMode(G_LIGHTING),
+	gsSPClearGeometryMode(G_TEXTURE_GEN),
+    gsDPSetCombineMode(G_CC_SHADE, G_CC_SHADE),
+	gsSPTexture(65535, 65535, 0, 0, 0),
+	gsSPEndDisplayList(),
+};
+#else
+Vtx mountain_15_dl_mesh_vtx_0[23] = {
+	{{ {512, -153, 255}, 0, {-1616, 492}, {90, 0, 90, 255} }},
+	{{ {512, 102, 255}, 0, {-1616, -552}, {90, 0, 90, 255} }},
+	{{ {0, 102, 767}, 0, {-10228, -552}, {90, 0, 90, 255} }},
+	{{ {512, -153, 255}, 0, {-1616, 492}, {90, 0, 90, 255} }},
+	{{ {0, -153, 767}, 0, {-10228, 492}, {90, 0, 90, 255} }},
+	{{ {-1023, -153, 767}, 0, {-500, 492}, {166, 0, 90, 255} }},
+	{{ {-1535, 102, 255}, 0, {-3592, -552}, {166, 0, 90, 255} }},
+	{{ {-1535, -153, 255}, 0, {-3592, 492}, {166, 0, 90, 255} }},
+	{{ {-1023, 102, 767}, 0, {-500, -552}, {166, 0, 90, 255} }},
+	{{ {512, 102, -768}, 0, {-1616, -552}, {127, 0, 0, 255} }},
+	{{ {512, 102, 255}, 0, {-6084, -552}, {127, 0, 0, 255} }},
+	{{ {512, -153, 255}, 0, {-6084, 492}, {127, 0, 0, 255} }},
+	{{ {512, -153, -768}, 0, {-1616, 492}, {127, 0, 0, 255} }},
+	{{ {-1535, -153, 255}, 0, {-3596, 492}, {129, 0, 0, 255} }},
+	{{ {-1535, 102, -768}, 0, {-8060, -552}, {129, 0, 0, 255} }},
+	{{ {-1535, -153, -768}, 0, {-8060, 492}, {129, 0, 0, 255} }},
+	{{ {-1535, -153, 255}, 0, {-3596, 492}, {129, 0, 0, 255} }},
+	{{ {-1535, 102, 255}, 0, {-3596, -552}, {129, 0, 0, 255} }},
+	{{ {-1535, 102, -768}, 0, {-8060, -552}, {129, 0, 0, 255} }},
+	{{ {0, -153, 767}, 0, {3972, 496}, {0, 0, 127, 255} }},
+	{{ {-1023, 102, 767}, 0, {-496, -552}, {0, 0, 127, 255} }},
+	{{ {-1023, -153, 767}, 0, {-496, 496}, {0, 0, 127, 255} }},
+	{{ {0, 102, 767}, 0, {3972, -552}, {0, 0, 127, 255} }},
+};
+
+Gfx mountain_15_dl_mesh_tri_0[] = {
+	gsSPVertex(mountain_15_dl_mesh_vtx_0 + 0, 16, 0),
+	gsSP1Triangle(0, 1, 2, 0),
+	gsSP1Triangle(3, 2, 4, 0),
+	gsSP1Triangle(5, 6, 7, 0),
+	gsSP1Triangle(5, 8, 6, 0),
+	gsSP1Triangle(9, 10, 11, 0),
+	gsSP1Triangle(9, 11, 12, 0),
+	gsSP1Triangle(13, 14, 15, 0),
+	gsSPVertex(mountain_15_dl_mesh_vtx_0 + 16, 7, 0),
+	gsSP1Triangle(0, 1, 2, 0),
+	gsSP1Triangle(3, 4, 5, 0),
+	gsSP1Triangle(3, 6, 4, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx mountain_15_dl_mesh_vtx_1[10] = {
+	{{ {512, 102, -768}, 0, {-1008, 3069}, {0, 127, 0, 255} }},
+	{{ {0, 102, 767}, 0, {1035, -3044}, {0, 127, 0, 255} }},
+	{{ {512, 102, 255}, 0, {-1008, -1005}, {0, 127, 0, 255} }},
+	{{ {512, 102, -768}, 0, {-1009, 3071}, {0, 127, 0, 255} }},
+	{{ {-1023, 102, 767}, 0, {5113, -3043}, {0, 127, 0, 255} }},
+	{{ {0, 102, 767}, 0, {1033, -3043}, {0, 127, 0, 255} }},
+	{{ {512, 102, -768}, 0, {-1008, 3071}, {0, 127, 0, 255} }},
+	{{ {-1535, 102, 255}, 0, {7155, -1003}, {0, 127, 0, 255} }},
+	{{ {-1535, 102, -768}, 0, {7155, 3071}, {0, 127, 0, 255} }},
+	{{ {512, 102, -768}, 0, {-1008, 3071}, {0, 127, 0, 255} }},
+};
+
+Gfx mountain_15_dl_mesh_tri_1[] = {
+	gsSPVertex(mountain_15_dl_mesh_vtx_1 + 0, 10, 0),
+	gsSP1Triangle(0, 1, 2, 0),
+	gsSP1Triangle(3, 4, 5, 0),
+	gsSP1Triangle(6, 7, 4, 0),
+	gsSP1Triangle(8, 7, 9, 0),
+	gsSPEndDisplayList(),
+};
+
+Gfx mountain_15_dl_mesh[] = {
+	gsSPDisplayList(mat_mountain_BrickMaterial),
+	gsSPDisplayList(mountain_15_dl_mesh_tri_0),
+	gsSPDisplayList(mat_mountain_GrassMaterial),
+	gsSPDisplayList(mountain_15_dl_mesh_tri_1),
+	gsDPPipeSync(),
+	gsSPSetGeometryMode(G_LIGHTING),
+	gsSPClearGeometryMode(G_TEXTURE_GEN),
+	gsDPSetCombineLERP(0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT, 0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT),
+	gsSPTexture(65535, 65535, 0, 0, 0),
+	gsSPEndDisplayList(),
+};
+
+Vtx mountain_15_lod_dl_mesh_vtx_0[10] = {
+	{{ {512, 102, -768}, 0, {-1008, 3069}, {0, 127, 0, 255} }},
+	{{ {0, 102, 767}, 0, {1035, -3044}, {0, 127, 0, 255} }},
+	{{ {512, 102, 255}, 0, {-1008, -1005}, {0, 127, 0, 255} }},
+	{{ {512, 102, -768}, 0, {-1009, 3071}, {0, 127, 0, 255} }},
+	{{ {-1023, 102, 767}, 0, {5113, -3043}, {0, 127, 0, 255} }},
+	{{ {0, 102, 767}, 0, {1033, -3043}, {0, 127, 0, 255} }},
+	{{ {512, 102, -768}, 0, {-1008, 3071}, {0, 127, 0, 255} }},
+	{{ {-1535, 102, 255}, 0, {7155, -1003}, {0, 127, 0, 255} }},
+	{{ {-1535, 102, -768}, 0, {7155, 3071}, {0, 127, 0, 255} }},
+	{{ {512, 102, -768}, 0, {-1008, 3071}, {0, 127, 0, 255} }},
+};
+
+Gfx mountain_15_lod_dl_mesh_tri_0[] = {
+	gsSPVertex(mountain_15_lod_dl_mesh_vtx_0 + 0, 10, 0),
+	gsSP1Triangle(0, 1, 2, 0),
+	gsSP1Triangle(3, 4, 5, 0),
+	gsSP1Triangle(6, 7, 4, 0),
+	gsSP1Triangle(8, 7, 9, 0),
+	gsSPEndDisplayList(),
+};
+
+Gfx mountain_15_lod_dl_mesh[] = {
+	gsSPDisplayList(mat_mountain_GrassMaterial),
+	gsSPDisplayList(mountain_15_lod_dl_mesh_tri_0),
+	gsDPPipeSync(),
+	gsSPSetGeometryMode(G_LIGHTING),
+	gsSPClearGeometryMode(G_TEXTURE_GEN),
+	gsDPSetCombineLERP(0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT, 0, 0, 0, SHADE, 0, 0, 0, ENVIRONMENT),
+	gsSPTexture(65535, 65535, 0, 0, 0),
+	gsSPEndDisplayList(),
+};
+#endif
+static const Vtx mountain_15_shadow_dl_mesh_vtx_0[4] = {
+	{{ {-818, 102, -460}, 0, {990, 0}, {255, 255, 255, 255} }},
+	{{ {-1228, 102, -460}, 0, {0, 0}, {255, 255, 255, 255} }},
+	{{ {-1228, 102, -50}, 0, {0, 990}, {255, 255, 255, 255} }},
+	{{ {-818, 102, -50}, 0, {990, 990}, {255, 255, 255, 255} }},
+};
+
+static const Gfx mountain_15_shadow_dl_mesh_tri_0[] = {
+	gsSPVertex(mountain_15_shadow_dl_mesh_vtx_0 + 0, 4, 0),
+	gsSP1Triangle(0, 1, 2, 0),
+	gsSP1Triangle(0, 2, 3, 0),
+	gsSPEndDisplayList(),
+};
+
+const Gfx mountain_15_shadow_dl_mesh[] = {
+	gsSPDisplayList(mat_mountain_ShadowMaterial),
+	gsSPDisplayList(mountain_15_shadow_dl_mesh_tri_0),
+	gsSPDisplayList(mat_revert_mountain_ShadowMaterial),
 	gsDPPipeSync(),
 	gsSPSetGeometryMode(G_LIGHTING),
 	gsSPClearGeometryMode(G_TEXTURE_GEN),
