@@ -186,4 +186,3 @@ static const Gfx mat_revert_fire_bubble_LavaMaterial[] = {
 	gsSPSetGeometryMode(G_LIGHTING | G_CULL_BACK),
 	gsSPEndDisplayList(),
 };
-

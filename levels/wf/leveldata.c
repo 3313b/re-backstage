@@ -16,7 +16,6 @@
 
 // Static level geometry model data
 #include "levels/wf/areas/1/1/model.inc.c"
-#include "levels/wf/areas/1/2/model.inc.c"
 
 // Level geometry objects model data
 #include "levels/wf/areas/1/5/model.inc.c"
